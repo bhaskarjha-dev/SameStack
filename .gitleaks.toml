@@ -1,0 +1,17 @@
+title = "SameStack Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow deterministic synthetic canary tokens and documentation placeholder examples"
+regexes = [
+  '''CANARY_TENANT_[A-Z]_[A-Z0-9_]+''',
+  '''synthetic-test-secret-placeholder''',
+  '''demo-project-id''',
+]
+paths = [
+  '''^contracts/''',
+  '''^tests/''',
+  '''^\.env\.example$''',
+]

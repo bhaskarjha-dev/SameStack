@@ -1,0 +1,55 @@
+# Private planning documents - never commit
+.spec/
+.specs/
+CONTRACT.md
+
+# Environments & package caches
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# ControlRoom Node/Next.js build artifacts
+workloads/controlroom_ref/node_modules/
+workloads/controlroom_ref/.next/
+workloads/controlroom_ref/out/
+workloads/controlroom_ref/coverage/
+*.tsbuildinfo
+
+# Terraform / OpenTofu state, plans, and secret vars
+**/.terraform/
+**/.terraform-tf/
+**/.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+.terraform.tfstate.lock.info
+
+# Secrets & local env
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Raw billing dumps, large JSONL usage logs, model weights & binary data
+results/billing_raw/
+results/usage/*.jsonl
+*.parquet
+*.bin
+*.safetensors
+*.gguf
+*.eval
+*.ncu-rep
+.pgdata/
+tmp/
