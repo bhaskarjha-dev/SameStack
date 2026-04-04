@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://samestack.local/contracts/c5/iac-drift.schema.json",
+  "title": "SameStack IaC Drift Report (C5 IaC-Drift Contract)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "cloud",
+    "root",
+    "tool",
+    "status",
+    "exit_code",
+    "drifted_resources",
+    "add_count",
+    "change_count",
+    "destroy_count",
+    "checked_at",
+    "commit_sha"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "cloud": { "type": "string", "enum": ["gcp", "aws"] },
+    "root": { "type": "string", "minLength": 1 },
+    "tool": { "type": "string", "enum": ["tofu", "terraform"] },
+    "status": { "type": "string", "enum": ["clean", "drift_detected", "error", "plan_skipped_no_creds"] },
+    "exit_code": { "type": "integer", "enum": [0, 1, 2] },
+    "drifted_resources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["address", "actions"],
+        "additionalProperties": false,
+        "properties": {
+          "address": { "type": "string", "minLength": 1 },
+          "actions": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["create", "update", "delete", "replace", "read"] },
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "add_count": { "type": "integer", "minimum": 0 },
+    "change_count": { "type": "integer", "minimum": 0 },
+    "destroy_count": { "type": "integer", "minimum": 0 },
+    "checked_at": { "type": "string", "format": "date-time" },
+    "commit_sha": { "type": "string", "minLength": 7 },
+    "notes": { "type": ["string", "null"] }
+  }
+}
