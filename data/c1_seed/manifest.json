@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_tag": "corpus-fixture-v1",
+  "generated_at": "2026-04-11T00:00:00+00:00",
+  "tenants": ["tenant_a", "tenant_b", "tenant_c", "tenant_d", "tenant_e"],
+  "documents": [
+    {"doc_id": "rbi-md-dor-kyc-2023-05-04", "version": "2023-05-04", "issued_on": "2023-05-04", "effective_from": "2023-05-04", "fetched_at": "2026-04-11T00:00:00+00:00"},
+    {"doc_id": "rbi-md-dor-kyc-2025-11-28", "version": "2025-11-28", "issued_on": "2025-11-28", "effective_from": "2025-11-28", "fetched_at": "2026-04-11T00:00:00+00:00"}
+  ]
+}

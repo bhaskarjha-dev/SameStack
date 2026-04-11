@@ -1,0 +1,27 @@
+[
+  {
+    "control_id": "CTL-D-01",
+    "title": "Liquidity & Capital Adequacy Reporting",
+    "owner_role": "treasury_head",
+    "recipient": "treasury-lead@tenant_d.synthetic",
+    "keywords": [
+      "liquidity",
+      "stress",
+      "reporting",
+      "board",
+      "audit"
+    ]
+  },
+  {
+    "control_id": "CTL-D-02",
+    "title": "KYC Beneficial Owner Verification",
+    "owner_role": "kyc_lead",
+    "recipient": "kyc-lead@tenant_d.synthetic",
+    "keywords": [
+      "kyc",
+      "beneficial",
+      "compliance",
+      "verification"
+    ]
+  }
+]
