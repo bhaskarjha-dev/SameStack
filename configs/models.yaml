@@ -1,0 +1,79 @@
+schema_version: "1.0.0"
+
+aliases:
+  chat-default:
+    primary:
+      provider: google
+      model: gemini-3.5-flash-lite
+      api_mode: interactions
+      rpm_limit: 15
+      timeout_s: 20.0
+    fallbacks:
+      - provider: bedrock
+        model: anthropic.claude-3-5-haiku-20241022-v1:0
+        api_mode: bedrock_converse
+        rpm_limit: 20
+        timeout_s: 25.0
+      - provider: groq
+        model: llama-3.3-70b-versatile
+        api_mode: openai_compat
+        base_url: "https://api.groq.com/openai/v1"
+        rpm_limit: 30
+        timeout_s: 20.0
+
+  chat-cheap:
+    primary:
+      provider: google
+      model: gemini-3.5-flash-lite
+      api_mode: interactions
+      rpm_limit: 15
+      timeout_s: 15.0
+    fallbacks:
+      - provider: mistral
+        model: mistral-small-latest
+        api_mode: openai_compat
+        base_url: "https://api.mistral.ai/v1"
+        rpm_limit: 20
+        timeout_s: 20.0
+
+  judge:
+    primary:
+      provider: google
+      model: gemini-4-hydrogen
+      api_mode: interactions
+      rpm_limit: 10
+      timeout_s: 30.0
+    fallbacks:
+      - provider: anthropic
+        model: claude-sonnet-4-5
+        api_mode: anthropic
+        rpm_limit: 10
+        timeout_s: 30.0
+
+  embed:
+    primary:
+      provider: google
+      model: gemini-embedding-2
+      dimensions: 768
+      rpm_limit: 60
+      timeout_s: 20.0
+    fallbacks:
+      - provider: local
+        model: qwen3-embedding-0.6b-local
+        dimensions: 768
+        rpm_limit: 10000
+        timeout_s: 10.0
+
+  guard:
+    primary:
+      provider: gcp-model-armor
+      model: model-armor-v4
+      rpm_limit: 60
+      timeout_s: 10.0
+
+  rerank:
+    primary:
+      provider: local
+      model: bge-reranker-v2-m3-local
+      rpm_limit: 10000
+      timeout_s: 5.0
