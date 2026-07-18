@@ -12,6 +12,7 @@ dependencies = [
     "cryptography>=46.0.0",
     "duckdb>=1.2.0",
     "fastapi>=0.115.0",
+    "google-cloud-kms>=3.10.0",
         "google-cloud-modelarmor>=0.7.5",
     "google-genai>=3.6.1",
     "httpx>=0.28.0",
