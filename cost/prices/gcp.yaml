@@ -1,0 +1,18 @@
+schema_version: "1.0.0"
+cloud: gcp
+effective_date: "2026-07-25"
+region: asia-south1
+usd_to_inr: 85.00
+source: "Google Cloud public list pricing (asia-south1 / us-central1, 2026-07-25)"
+
+rates:
+  cloud_run_vcpu_second_usd: 0.00002400
+  cloud_run_gib_second_usd: 0.00000250
+  cloud_run_request_per_1m_usd: 0.40
+  cloud_sql_db_f1_micro_hour_usd: 0.0150
+  cloud_sql_db_g1_small_hour_usd: 0.0500
+  cloud_sql_storage_gb_month_usd: 0.17
+  cloud_kms_key_version_month_usd: 0.06
+  cloud_kms_10k_ops_usd: 0.03
+  secret_manager_version_month_usd: 0.06
+  model_armor_per_1m_tokens_usd: 0.00
