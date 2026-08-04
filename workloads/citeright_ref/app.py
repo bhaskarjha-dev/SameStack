@@ -176,7 +176,7 @@ def create_citeright_app(
         principal: Annotated[Principal, Depends(current_principal)],
     ) -> Any:
         t0 = time.perf_counter()
-        as_of_val = body.as_of or "2026-05-23"
+        as_of_val = body.as_of or "2026-08-04"
         snap = body.snapshot_tag or active_store.snapshot_tag
         parent_ctx = tel.extract_headers(request.headers)
 
@@ -365,7 +365,7 @@ def create_citeright_app(
         request: Request,
         principal: Annotated[Principal, Depends(current_principal)],
     ) -> JSONResponse:
-        """Stateless Streamable HTTP MCP v2 (2025-11-25) server exposing search_circulars and get_passage."""
+        """Stateless Streamable HTTP MCP v2 (2026-07-28) server exposing search_circulars and get_passage."""
         rpc = await request.json()
         req_id = rpc.get("id")
         method = rpc.get("method", "")
@@ -377,7 +377,7 @@ def create_citeright_app(
                     "jsonrpc": "2.0",
                     "id": req_id,
                     "result": {
-                        "protocolVersion": "2025-11-25",
+                        "protocolVersion": "2026-07-28",
                         "capabilities": {"tools": {}},
                         "serverInfo": {"name": "citeright-mcp", "version": "0.1.0"},
                     },
