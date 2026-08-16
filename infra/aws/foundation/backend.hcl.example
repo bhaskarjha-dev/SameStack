@@ -1,0 +1,7 @@
+# S3 native lockfile backend configuration example (Terraform 1.10+ / OpenTofu 1.10+; zero DynamoDB).
+# Pass with: tofu init -backend-config=backend.hcl
+bucket       = "<state_bucket_name>"
+key          = "samestack/stack/terraform.tfstate"
+region       = "ap-south-1"
+encrypt      = true
+use_lockfile = true
