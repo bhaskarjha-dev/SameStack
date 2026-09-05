@@ -1,0 +1,17 @@
+schema_version: "1.0.0"
+cloud: aws
+effective_date: "2026-09-05"
+region: ap-south-1
+usd_to_inr: 85.00
+source: "AWS public list pricing (ap-south-1, 2026-09-05)"
+
+rates:
+  fargate_vcpu_hour_usd: 0.04256
+  fargate_gib_hour_usd: 0.00466
+  alb_hour_usd: 0.0245
+  alb_lcu_hour_usd: 0.0080
+  rds_db_t4g_micro_hour_usd: 0.0180
+  rds_gp3_gb_month_usd: 0.131
+  kms_key_month_usd: 1.00
+  kms_10k_ops_usd: 0.03
+  secrets_manager_secret_month_usd: 0.40

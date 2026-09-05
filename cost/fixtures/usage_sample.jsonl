@@ -1,0 +1,1 @@
+{"load_run": "cm2-smoke", "operation": "generate_content", "alias": "chat-default", "resolved_model": "gemini-3.5-flash-lite", "cost_usd": 0.12, "cost_inr": 10.2, "latency_ms": 15.0}
