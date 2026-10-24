@@ -26,7 +26,7 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
     tenants_dir.mkdir(parents=True, exist_ok=True)
 
     snapshot_tag = "corpus-fixture-v2"
-    fetched_at = "2026-08-16T00:00:00+00:00"
+    fetched_at = "2026-11-28T00:00:00+00:00"
 
     tenants: list[dict[str, Any]] = [
         {
@@ -124,8 +124,8 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         {
             "clause_id": "RBI-DOR-2026-14#1.1",
             "doc_id": "RBI-DOR-2026-14",
-            "version": "2026-08-05",
-            "effective_from": "2026-08-05",
+            "version": "2026-10-15",
+            "effective_from": "2026-10-15",
             "superseded_on": None,
             "title": "RBI Master Direction DOR.FIN.REC.2026.14",
             "heading_path": ["Section 1", "Liquidity Stress Reporting"],
@@ -134,7 +134,7 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
             "text_body": (
                 "Reserve Bank of India Master Direction DOR.FIN.REC.2026.14: All NBFC-ICC entities must "
                 "implement automated quarterly liquidity stress reporting and board risk sign-off within "
-                "30 days of effective date 2026-08-05."
+                "30 days of effective date 2026-10-15."
             ),
             "tenant_id": "public",
             "applies_to": ["nbfc"],
@@ -142,8 +142,8 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         {
             "clause_id": "RBI-DOR-2026-14#4.2",
             "doc_id": "RBI-DOR-2026-14",
-            "version": "2026-08-05",
-            "effective_from": "2026-08-05",
+            "version": "2026-10-15",
+            "effective_from": "2026-10-15",
             "superseded_on": None,
             "title": "RBI Master Direction DOR.FIN.REC.2026.14",
             "heading_path": ["Section 4", "KYC Beneficial Owner Verification"],
@@ -176,8 +176,8 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         {
             "clause_id": "tenant-a-policy-2026#2.1",
             "doc_id": "tenant-a-policy-2026",
-            "version": "2026-08-08",
-            "effective_from": "2026-08-08",
+            "version": "2026-10-20",
+            "effective_from": "2026-10-20",
             "superseded_on": None,
             "title": "Vajra FinServe Internal Treasury Policy (Synthetic)",
             "heading_path": ["Internal Policy", "Treasury Limits"],
@@ -193,8 +193,8 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         {
             "clause_id": "tenant-b-policy-2026#3.4",
             "doc_id": "tenant-b-policy-2026",
-            "version": "2026-08-08",
-            "effective_from": "2026-08-08",
+            "version": "2026-10-20",
+            "effective_from": "2026-10-20",
             "superseded_on": None,
             "title": "Kaveri Bank Internal Audit Policy (Synthetic)",
             "heading_path": ["Internal Policy", "Maker Checker"],
@@ -264,13 +264,13 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         },
         {
             "doc_id": "RBI-DOR-2026-14",
-            "version": "2026-08-05",
+            "version": "2026-10-15",
             "issuer": "RBI",
             "doc_type": "master_direction",
             "title": "RBI Master Direction DOR.FIN.REC.2026.14",
             "official_ref": "DOR.FIN.REC.2026.14",
-            "issued_on": "2026-08-05",
-            "effective_from": "2026-08-05",
+            "issued_on": "2026-10-15",
+            "effective_from": "2026-10-15",
             "superseded_on": None,
             "supersedes": [],
             "superseded_by": None,
@@ -316,13 +316,13 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         },
         {
             "doc_id": "tenant-a-policy-2026",
-            "version": "2026-08-08",
+            "version": "2026-10-20",
             "issuer": "SYNTHETIC",
             "doc_type": "internal_policy",
             "title": "Vajra FinServe Internal Treasury Policy (Synthetic)",
             "official_ref": "VAJRA-POL-2026-01",
-            "issued_on": "2026-08-08",
-            "effective_from": "2026-08-08",
+            "issued_on": "2026-10-20",
+            "effective_from": "2026-10-20",
             "superseded_on": None,
             "supersedes": [],
             "superseded_by": None,
@@ -342,13 +342,13 @@ def build_c1_seed(output_dir: Path = SEED_DIR) -> dict[str, Any]:
         },
         {
             "doc_id": "tenant-b-policy-2026",
-            "version": "2026-08-08",
+            "version": "2026-10-20",
             "issuer": "SYNTHETIC",
             "doc_type": "internal_policy",
             "title": "Kaveri Bank Internal Audit Policy (Synthetic)",
             "official_ref": "KAVERI-POL-2026-02",
-            "issued_on": "2026-08-08",
-            "effective_from": "2026-08-08",
+            "issued_on": "2026-10-20",
+            "effective_from": "2026-10-20",
             "superseded_on": None,
             "supersedes": [],
             "superseded_by": None,

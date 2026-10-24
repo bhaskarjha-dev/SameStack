@@ -32,7 +32,7 @@
       "description": "Detects RBI/SEBI circular changes, extracts obligations via quarantined reader, maps controls, and executes approved remediation actions.",
       "tags": ["rbi", "sebi", "compliance", "impact-assessment", "hitl"],
       "examples": [
-        "Assess RBI circular RBI-MD-DOR-2025-42 impact for tenant_a since corpus-2026-04-01"
+        "Assess RBI circular DOR.FIN.REC.2026.14 impact for tenant_a since corpus-2026-10-01"
       ],
       "inputModes": ["application/json"],
       "outputModes": ["application/json"]
