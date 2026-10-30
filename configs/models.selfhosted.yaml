@@ -1,0 +1,58 @@
+schema_version: "1.0.0"
+
+# Zero-egress self-hosted EngineRoom open-model routing profile (AC7).
+aliases:
+  chat-default:
+    primary:
+      provider: engineroom
+      model: Qwen/Qwen3-4B-Instruct
+      api_mode: openai_compat
+      base_url: "http://127.0.0.1:8088/v1"
+      rpm_limit: 120
+      timeout_s: 45.0
+    fallbacks: []
+
+  chat-cheap:
+    primary:
+      provider: engineroom
+      model: Qwen/Qwen3-4B-Instruct
+      api_mode: openai_compat
+      base_url: "http://127.0.0.1:8088/v1"
+      rpm_limit: 120
+      timeout_s: 45.0
+    fallbacks: []
+
+  judge:
+    primary:
+      provider: engineroom
+      model: Qwen/Qwen3-4B-Instruct
+      api_mode: openai_compat
+      base_url: "http://127.0.0.1:8088/v1"
+      rpm_limit: 60
+      timeout_s: 60.0
+    fallbacks: []
+
+  embed:
+    primary:
+      provider: local
+      model: qwen3-embedding-0.6b-local
+      dimensions: 768
+      rpm_limit: 10000
+      timeout_s: 10.0
+    fallbacks: []
+
+  guard:
+    primary:
+      provider: local
+      model: structural-assurance
+      rpm_limit: 10000
+      timeout_s: 5.0
+    fallbacks: []
+
+  rerank:
+    primary:
+      provider: local
+      model: bge-reranker-v2-m3-local
+      rpm_limit: 10000
+      timeout_s: 5.0
+    fallbacks: []

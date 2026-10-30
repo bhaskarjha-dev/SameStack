@@ -1,0 +1,29 @@
+# Self-hosted EngineRoom open-model overlay (AC7: zero external LLM/embedding egress).
+# Usage: docker compose -f compose.yaml -f profiles/self-hosted/compose.selfhosted.yaml up
+
+services:
+  citeright:
+    environment:
+      SAMESTACK_CLOUD: self-hosted
+      MODELS_CONFIG_PATH: configs/models.selfhosted.yaml
+      ENGINE_BASE_URL: ${ENGINE_BASE_URL:-http://host.docker.internal:8088/v1}
+      ENGINE_MODEL: ${ENGINE_MODEL:-Qwen/Qwen3-4B-Instruct}
+      REPLAY_MODE: ${REPLAY_MODE:-0}
+      GEMINI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      OPENAI_API_KEY: ""
+      GROQ_API_KEY: ""
+      MISTRAL_API_KEY: ""
+
+  dutybound:
+    environment:
+      SAMESTACK_CLOUD: self-hosted
+      MODELS_CONFIG_PATH: configs/models.selfhosted.yaml
+      ENGINE_BASE_URL: ${ENGINE_BASE_URL:-http://host.docker.internal:8088/v1}
+      ENGINE_MODEL: ${ENGINE_MODEL:-Qwen/Qwen3-4B-Instruct}
+      REPLAY_MODE: ${REPLAY_MODE:-0}
+      GEMINI_API_KEY: ""
+      ANTHROPIC_API_KEY: ""
+      OPENAI_API_KEY: ""
+      GROQ_API_KEY: ""
+      MISTRAL_API_KEY: ""
