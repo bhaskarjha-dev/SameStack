@@ -1,7 +1,7 @@
 # ADR-P10: Azure Equivalents, Regional Quotas, and Model Armor Parity Gap
 
 - **Status:** Accepted
-- **Date:** 2026-09-06
+- **Date:** 2026-11-28
 
 ## Context
 

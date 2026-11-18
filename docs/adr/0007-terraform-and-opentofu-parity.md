@@ -1,7 +1,7 @@
 # ADR-P7: Terraform and OpenTofu Parity with Split Roots
 
 - **Status:** Accepted
-- **Date:** 2026-07-09
+- **Date:** 2026-11-28
 
 ## Context
 

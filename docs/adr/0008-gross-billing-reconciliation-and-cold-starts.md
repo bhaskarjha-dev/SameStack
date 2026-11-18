@@ -1,7 +1,7 @@
 # ADR-P8: Gross Pre-Credit Billing Export Reconciliation via DuckDB
 
 - **Status:** Accepted
-- **Date:** 2026-09-05
+- **Date:** 2026-11-28
 
 ## Context
 

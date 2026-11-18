@@ -1,7 +1,7 @@
 # ADR-P9: Secrets Injection, Cloud/AWS KMS Asymmetric Signing, and PostgreSQL FORCE RLS
 
 - **Status:** Accepted
-- **Date:** 2026-07-18
+- **Date:** 2026-11-28
 
 ## Context
 

@@ -1,7 +1,7 @@
 # ADR-P6: VPC Network Isolation, Egress Controls, and Tool Sandbox Separation
 
 - **Status:** Accepted
-- **Date:** 2026-06-24
+- **Date:** 2026-11-28
 
 ## Context
 
