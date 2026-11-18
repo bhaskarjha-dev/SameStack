@@ -1,0 +1,55 @@
+name: IaC Drift Check
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      cloud:
+        description: "Cloud stack to inspect for drift"
+        required: true
+        default: "gcp"
+        type: choice
+        options:
+          - gcp
+          - aws
+
+permissions: {}
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CLOUD: ${{ inputs.cloud || 'gcp' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+        with:
+          tofu_wrapper: false
+
+      - name: Setup Python and uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+
+      - name: Initialize stack for drift inspection
+        working-directory: infra/${{ env.CLOUD }}/stack
+        run: tofu init -backend=false
+
+      - name: Execute C5 IaC Drift Check
+        run: |
+          uv sync --locked --python 3.13
+          uv run samestack drift --cloud "$CLOUD" --tool tofu
+
+      - name: Upload C5 drift report artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540447d918b87d98c847bb8d # v4.6.2
+        with:
+          name: iac-drift-${{ env.CLOUD }}
+          path: results/drift/*.json

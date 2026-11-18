@@ -1,0 +1,160 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  python-and-workloads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres_ci_password
+          POSTGRES_DB: samestack
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d samestack"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      DATABASE_ADMIN_URL: postgresql://postgres:postgres_ci_password@localhost:5432/samestack
+      DATABASE_URL: postgresql://samestack_app:samestack_dev@localhost:5432/samestack
+      REPLAY_MODE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --locked --python 3.13
+
+      - name: Run Ruff, pyrefly, lock check, and hygiene
+        run: |
+          uv run ruff check src workloads tests scripts
+          uv run ruff format --check src workloads tests scripts
+          uv run pyrefly check
+          uv lock --check
+          uv run python scripts/check_hygiene.py
+
+      - name: Run unit, contract, workload, and Postgres 17 RLS tests
+        run: |
+          uv run python -m workloads.citeright_ref.cli migrate
+          uv run python -m workloads.citeright_ref.cli seed
+          uv run pytest tests/ -v
+
+      - name: Verify self-hosted zero-egress profile and evidence compiler
+        run: |
+          uv run samestack eval --profile self-hosted
+          uv run samestack evidence
+
+  controlroom-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@a7487c7e89a18df50f17ab81e6b93d19f42f8045 # v4.1.0
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+          cache: "pnpm"
+          cache-dependency-path: workloads/controlroom_ref/pnpm-lock.yaml
+
+      - name: Typecheck, lint, test, and build ControlRoom
+        working-directory: workloads/controlroom_ref
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run check
+          pnpm run build
+
+  iac-opentofu-and-terraform:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+        with:
+          tofu_wrapper: false
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f7becdef18152ab66b402abf9a # v3.1.2
+        with:
+          terraform_wrapper: false
+
+      - name: Validate and test GCP and AWS stacks under OpenTofu and Terraform
+        run: |
+          tofu fmt -check -recursive infra/
+          for dir in infra/gcp/foundation infra/gcp/stack infra/aws/foundation infra/aws/stack; do
+            rm -f "$dir/.terraform.lock.hcl"
+            tofu -chdir="$dir" init -backend=false
+            tofu -chdir="$dir" validate
+            tofu -chdir="$dir" test
+          done
+          export TF_DATA_DIR=".terraform-tf"
+          for dir in infra/gcp/foundation infra/gcp/stack infra/aws/foundation infra/aws/stack; do
+            rm -f "$dir/.terraform.lock.hcl"
+            terraform -chdir="$dir" init -backend=false
+            terraform -chdir="$dir" validate
+            terraform -chdir="$dir" test
+          done
+
+  security-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      security-events: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Zizmor workflow audit
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          inputs: .github/workflows
