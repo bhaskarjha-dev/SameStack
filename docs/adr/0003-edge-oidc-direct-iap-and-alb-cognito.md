@@ -1,7 +1,7 @@
 # ADR-P3: Edge OIDC Authentication (Direct IAP vs ALB + Cognito ES256)
 
 - **Status:** Accepted
-- **Date:** 2026-06-14
+- **Date:** 2026-11-28
 
 ## Context
 

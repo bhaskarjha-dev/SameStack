@@ -1,7 +1,7 @@
 # ADR-P1: Compute Runtime Selection (Cloud Run v2 and ECS Fargate)
 
 - **Status:** Accepted
-- **Date:** 2026-05-03
+- **Date:** 2026-11-28
 
 ## Context
 

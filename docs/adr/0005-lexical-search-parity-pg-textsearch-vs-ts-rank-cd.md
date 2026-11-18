@@ -1,7 +1,7 @@
 # ADR-P5: Lexical Search Parity (`pg_textsearch` vs `ts_rank_cd`) Behind `lexical(q, k)`
 
 - **Status:** Accepted
-- **Date:** 2026-06-14
+- **Date:** 2026-11-28
 
 ## Context
 

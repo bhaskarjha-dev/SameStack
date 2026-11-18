@@ -1,7 +1,7 @@
 # ADR-P4: Custom Multi-Provider SDK Router (llm.py) vs LiteLLM
 
 - **Status:** Accepted
-- **Date:** 2026-05-03
+- **Date:** 2026-11-28
 
 ## Context
 

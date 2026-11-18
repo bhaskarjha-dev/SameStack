@@ -1,7 +1,7 @@
 # ADR-P2: Shared PostgreSQL 17+ with pgvector Across Services
 
 - **Status:** Accepted
-- **Date:** 2026-04-24
+- **Date:** 2026-11-28
 
 ## Context
 
