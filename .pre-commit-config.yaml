@@ -1,0 +1,33 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check src workloads tests scripts
+        language: system
+        pass_filenames: false
+      - id: ruff-format
+        name: ruff format check
+        entry: uv run ruff format --check src workloads tests scripts
+        language: system
+        pass_filenames: false
+      - id: pyrefly
+        name: pyrefly check
+        entry: uv run pyrefly check
+        language: system
+        pass_filenames: false
+      - id: hygiene
+        name: repository hygiene check
+        entry: uv run python scripts/check_hygiene.py
+        language: system
+        pass_filenames: false
+      - id: tofu-fmt
+        name: opentofu format check
+        entry: tofu fmt -check -recursive infra/
+        language: system
+        pass_filenames: false
+      - id: gitleaks
+        name: gitleaks secret scan
+        entry: gitleaks protect --staged --redact
+        language: system
+        pass_filenames: false
