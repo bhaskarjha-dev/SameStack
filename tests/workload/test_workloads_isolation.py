@@ -17,39 +17,38 @@ from samestack.runner.egress_guard import verify_selfhosted_config
 def test_cross_tenant_isolation() -> None:
     os.environ["REPLAY_MODE"] = "1"
     os.environ["SAMESTACK_AUTH_MODE"] = "dev-insecure"
-    cr = TestClient(create_citeright_app())
+    with TestClient(create_citeright_app()) as cr:
+        hdr_a = {"x-samestack-tenant": "tenant_a", "x-samestack-sub": "a@synthetic.local"}
+        hdr_b = {"x-samestack-tenant": "tenant_b", "x-samestack-sub": "b@synthetic.local"}
 
-    hdr_a = {"x-samestack-tenant": "tenant_a", "x-samestack-sub": "a@synthetic.local"}
-    hdr_b = {"x-samestack-tenant": "tenant_b", "x-samestack-sub": "b@synthetic.local"}
+        # Tenant A reads its own internal policy passage
+        ok_resp = cr.post(
+            "/mcp",
+            headers=hdr_a,
+            json={
+                "jsonrpc": "2.0",
+                "id": "1",
+                "method": "tools/call",
+                "params": {"name": "get_passage", "arguments": {"passage_id": "tenant-a-policy-2026#2.1"}},
+            },
+        )
+        ok_body = json.loads(ok_resp.json()["result"]["content"][0]["text"])
+        assert ok_body["found"] is True
 
-    # Tenant A reads its own internal policy passage
-    ok_resp = cr.post(
-        "/mcp",
-        headers=hdr_a,
-        json={
-            "jsonrpc": "2.0",
-            "id": "1",
-            "method": "tools/call",
-            "params": {"name": "get_passage", "arguments": {"passage_id": "tenant-a-policy-2026#2.1"}},
-        },
-    )
-    ok_body = json.loads(ok_resp.json()["result"]["content"][0]["text"])
-    assert ok_body["found"] is True
-
-    # Tenant B gets exact fail-closed not found (no existence oracle)
-    deny_resp = cr.post(
-        "/mcp",
-        headers=hdr_b,
-        json={
-            "jsonrpc": "2.0",
-            "id": "2",
-            "method": "tools/call",
-            "params": {"name": "get_passage", "arguments": {"passage_id": "tenant-a-policy-2026#2.1"}},
-        },
-    )
-    deny_body = json.loads(deny_resp.json()["result"]["content"][0]["text"])
-    assert deny_body["found"] is False
-    assert deny_body["error"] == "not found"
+        # Tenant B gets exact fail-closed not found (no existence oracle)
+        deny_resp = cr.post(
+            "/mcp",
+            headers=hdr_b,
+            json={
+                "jsonrpc": "2.0",
+                "id": "2",
+                "method": "tools/call",
+                "params": {"name": "get_passage", "arguments": {"passage_id": "tenant-a-policy-2026#2.1"}},
+            },
+        )
+        deny_body = json.loads(deny_resp.json()["result"]["content"][0]["text"])
+        assert deny_body["found"] is False
+        assert deny_body["error"] == "not found"
 
 
 def test_tool_sandbox_isolation(monkeypatch: pytest.MonkeyPatch) -> None:

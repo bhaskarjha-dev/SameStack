@@ -134,6 +134,7 @@ def create_dutybound_app(
         lifespan=lifespan,
     )
     app.state.auth_verifier = verifier
+    app.state.store = active_store
 
     async def _emit_event(
         tenant_id: str,

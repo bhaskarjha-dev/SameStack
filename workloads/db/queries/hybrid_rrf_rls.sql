@@ -40,6 +40,7 @@ dense AS (
             ORDER BY embedding <=> %(query_vec)s::halfvec(768) ASC, clause_id ASC
         ) AS rnk
     FROM filtered
+    WHERE (1.0 - (embedding <=> %(query_vec)s::halfvec(768))) > 0.15
     LIMIT %(candidate_k)s
 ),
 fused AS (

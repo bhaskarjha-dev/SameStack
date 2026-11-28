@@ -84,6 +84,7 @@ def create_citeright_app(
         lifespan=lifespan,
     )
     app.state.auth_verifier = verifier
+    app.state.store = active_store
 
     @app.get("/healthz")
     async def healthz() -> dict[str, Any]:

@@ -32,7 +32,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup OpenTofu
-        uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
         with:
           tofu_wrapper: false
 
@@ -49,7 +49,7 @@ jobs:
           uv run samestack drift --cloud "$CLOUD" --tool tofu
 
       - name: Upload C5 drift report artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540447d918b87d98c847bb8d # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: iac-drift-${{ env.CLOUD }}
           path: results/drift/*.json

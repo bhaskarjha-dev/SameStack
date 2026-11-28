@@ -13,6 +13,7 @@ import sys
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 import httpx
 
@@ -289,9 +290,10 @@ def _run_selfhosted_eval(
 
         day_tag = f"{datetime.now(UTC).date().isoformat()}-{git_commit_sha()[:7]}"
         out_dir = REPO_ROOT / "results/self-hosted" / day_tag
-        with EgressMonitor() as monitor:
-            report = asyncio.run(
-                run_acceptance_suite(
+
+        async def _eval_and_close() -> dict[str, Any]:
+            try:
+                return await run_acceptance_suite(
                     citeright_url="http://citeright.local",
                     dutybound_url="http://dutybound.local",
                     citeright_app=cr_app,
@@ -300,7 +302,12 @@ def _run_selfhosted_eval(
                     mode=eval_mode,
                     output_dir=out_dir,
                 )
-            )
+            finally:
+                await db_app.state.store.close()
+                await cr_app.state.store.close()
+
+        with EgressMonitor() as monitor:
+            report = asyncio.run(_eval_and_close())
         external_hosts = sorted(set(audit.external_destinations) | set(monitor.external_destinations))
         egress_ok = audit.passed and monitor.passed
         merged = {

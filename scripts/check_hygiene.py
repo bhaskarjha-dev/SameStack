@@ -32,7 +32,11 @@ REQUIRED_ADRS = [f"{i:04d}-" for i in range(1, 11)]
 
 def _check_git_exclusions() -> list[str]:
     errors: list[str] = []
-    for path in (ROOT / ".gitignore", ROOT / ".git/info/exclude"):
+    # .git/info/exclude is untracked and absent/empty in fresh CI checkouts; enforce it when local private specs exist.
+    exclusion_files = [ROOT / ".gitignore"]
+    if (ROOT / ".spec").exists() or (ROOT / "CONTRACT.md").exists():
+        exclusion_files.append(ROOT / ".git/info/exclude")
+    for path in exclusion_files:
         if not path.exists():
             errors.append(f"Missing exclusion file: {path.relative_to(ROOT)}")
             continue
