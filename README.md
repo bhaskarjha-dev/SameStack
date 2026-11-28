@@ -9,12 +9,12 @@ Every Terraform module passes `OpenTofu` validation and mock-provider tests (`to
 <!-- EVIDENCE_TABLE_START -->
 | Claim | Metric | Value | n | Status | Command | Results |
 |---|---|---|---:|---|---|---|
-| Unified assembly and e2e suite across CiteRight, Dutybound, and ControlRoom | `acceptance_cases_passed` | 30 / 30 | 30 | `measured` | `make demo` | `results/assembly/2026-11-28-0000000/results.json` |
-| Terraform and OpenTofu validation and mock-provider tests across GCP and AWS | `stacks_validated` | 4 / 4 | 4 | `measured` | `make check` | `results/opentofu/2026-11-28-0000000/results.json` |
+| Unified assembly and e2e suite across CiteRight, Dutybound, and ControlRoom | `acceptance_cases_passed` | 30 / 30 | 30 | `measured` | `make demo` | `results/assembly/2026-11-28-0ec0cfb/results.json` |
+| Terraform and OpenTofu validation and mock-provider tests across GCP and AWS | `stacks_validated` | 4 / 4 | 4 | `measured` | `make check` | `results/opentofu/2026-11-28-0ec0cfb/results.json` |
 | GCP Cloud Run, Cloud SQL PG 17+, Direct IAP, and Model Armor timed run | `max_up_down_minutes` | pending_live_run | 0 | `pending_live_run` | `make run CLOUD=gcp` | `infra/gcp/stack/main.tf` |
 | AWS ECS Fargate, RDS PG 17+, ALB/Cognito ES256, and Bedrock timed run | `max_up_down_minutes` | pending_live_run | 0 | `pending_live_run` | `make run CLOUD=aws` | `infra/aws/stack/main.tf` |
 | DuckDB gross billing reconciliation within 15% of predicted cost | `relative_error` | 0.06% (p95=15.0ms) | 1 | `scope_limited` | `make reconcile` | `results/reconcile/cm2-smoke/results.json` |
-| Zero-egress self-hosted open-model profile end-to-end verification | `external_egress_calls` | 0 external (30 / 30 cases) | 30 | `measured` | `make eval PROFILE=self-hosted` | `results/self-hosted/2026-11-28-0000000/results.json` |
+| Zero-egress self-hosted open-model profile end-to-end verification | `external_egress_calls` | 0 external (30 / 30 cases) | 30 | `measured` | `make eval PROFILE=self-hosted` | `results/self-hosted/2026-11-28-0ec0cfb/results.json` |
 <!-- EVIDENCE_TABLE_END -->
 
 ## Architecture
