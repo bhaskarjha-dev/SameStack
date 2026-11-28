@@ -48,6 +48,11 @@ jobs:
         with:
           enable-cache: true
 
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_wrapper: false
+
       - name: Install Python dependencies
         run: uv sync --locked --python 3.13
 
