@@ -1,9 +1,9 @@
 schema_version: "1.0.0"
 cloud: gcp
-effective_date: "2026-07-25"
+effective_date: "2026-11-28"
 region: asia-south1
 usd_to_inr: 85.00
-source: "Google Cloud public list pricing (asia-south1 / us-central1, 2026-07-25)"
+source: "Google Cloud public list pricing (asia-south1 / us-central1, 2026-11-28)"
 
 rates:
   cloud_run_vcpu_second_usd: 0.00002400

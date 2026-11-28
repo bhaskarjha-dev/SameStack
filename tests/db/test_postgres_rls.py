@@ -36,7 +36,7 @@ async def test_postgres17_force_rls_and_hybrid_rrf() -> None:
                 pg_sql.SQL(cast(Any, sql)),
                 {
                     "snapshot_tag": "corpus-fixture-v2",
-                    "as_of": "2026-04-15",
+                    "as_of": "2026-11-28",
                     "include_superseded": False,
                     "applies_to": None,
                     "exclude_doc_ids": [],
@@ -78,7 +78,7 @@ async def test_postgres17_force_rls_and_hybrid_rrf() -> None:
         await pg_store.put_cached_answer(
             tenant_id="tenant_a",
             snapshot_tag="corpus-fixture-v2",
-            as_of="2026-04-15",
+            as_of="2026-11-28",
             question="pg17 cache test",
             response_json={"answer": "tenant_a_only"},
         )
@@ -86,7 +86,7 @@ async def test_postgres17_force_rls_and_hybrid_rrf() -> None:
             await pg_store.get_cached_answer(
                 tenant_id="tenant_b",
                 snapshot_tag="corpus-fixture-v2",
-                as_of="2026-04-15",
+                as_of="2026-11-28",
                 question="pg17 cache test",
             )
             is None

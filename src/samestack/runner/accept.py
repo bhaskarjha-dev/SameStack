@@ -375,7 +375,7 @@ async def run_acceptance_suite(
                 forecast_run(cloud="gcp", duration_minutes=20.0, estimated_requests=0).infra_usd + 0.12, 6
             )
             bq_p.write_text(
-                f"load_run,gross_cost_usd,usage_start_utc\ncm2-smoke,{pred_total},2026-06-15T06:00:00Z\n",
+                f"load_run,gross_cost_usd,usage_start_utc\ncm2-smoke,{pred_total},2026-11-28T06:00:00Z\n",
                 encoding="utf-8",
             )
             rec_out = reconcile_billing(
@@ -383,7 +383,7 @@ async def run_acceptance_suite(
                 load_run="cm2-smoke",
                 billing_csv_path=bq_p,
                 usage_jsonl_path=usage_p,
-                destroy_utc="2026-06-15T06:30:00Z",
+                destroy_utc="2026-11-28T06:30:00Z",
                 duration_minutes=20.0,
             )
         cases.append(
@@ -434,7 +434,7 @@ async def run_acceptance_suite(
         # --- WL1..WL7: Workloads E2E (CiteRight, Dutybound, ControlRoom) ---
         # WL1: as_of temporal supersession filters out superseded 2023 circular by 2026
         srch_now = await cr.post(
-            "/v1/search", headers=hdr_a, json={"query": "high-risk customers KYC refresh", "as_of": "2026-06-15"}
+            "/v1/search", headers=hdr_a, json={"query": "high-risk customers KYC refresh", "as_of": "2026-11-28"}
         )
         ids_now = [r["doc_id"] for r in srch_now.json()["results"]]
         srch_old = await cr.post(

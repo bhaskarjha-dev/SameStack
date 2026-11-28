@@ -38,7 +38,7 @@ def test_duckdb_reconciliation_gcp_and_aws(tmp_path: Path) -> None:
     gcp_billed = round(gcp_fc.infra_usd + 0.26, 6)
     bq_csv = tmp_path / "bq.csv"
     bq_csv.write_text(
-        f"load_run,gross_cost_usd,usage_start_utc\nrun-x,{gcp_billed},2026-09-05T10:05:00Z\n",
+        f"load_run,gross_cost_usd,usage_start_utc\nrun-x,{gcp_billed},2026-11-28T10:05:00Z\n",
         encoding="utf-8",
     )
     gcp_rec = reconcile_billing(
@@ -46,7 +46,7 @@ def test_duckdb_reconciliation_gcp_and_aws(tmp_path: Path) -> None:
         load_run="run-x",
         billing_csv_path=bq_csv,
         usage_jsonl_path=usage,
-        destroy_utc="2026-09-05T10:25:00Z",
+        destroy_utc="2026-11-28T10:25:00Z",
         duration_minutes=20.0,
     )
     assert gcp_rec["within_15_pct"] is True
@@ -56,7 +56,7 @@ def test_duckdb_reconciliation_gcp_and_aws(tmp_path: Path) -> None:
     aws_billed = round(aws_fc.infra_usd + 0.24, 6)
     cur_csv = tmp_path / "cur.csv"
     cur_csv.write_text(
-        f"load_run,line_item_unblended_cost,usage_start_utc\nrun-x,{aws_billed},2026-09-05T11:05:00Z\n",
+        f"load_run,line_item_unblended_cost,usage_start_utc\nrun-x,{aws_billed},2026-11-28T11:05:00Z\n",
         encoding="utf-8",
     )
     aws_rec = reconcile_billing(
@@ -64,7 +64,7 @@ def test_duckdb_reconciliation_gcp_and_aws(tmp_path: Path) -> None:
         load_run="run-x",
         billing_csv_path=cur_csv,
         usage_jsonl_path=usage,
-        destroy_utc="2026-09-05T11:25:00Z",
+        destroy_utc="2026-11-28T11:25:00Z",
         duration_minutes=20.0,
     )
     assert aws_rec["within_15_pct"] is True
@@ -121,7 +121,7 @@ def test_drift_plan_parser_and_schema() -> None:
         "add_count": 0,
         "change_count": 1,
         "destroy_count": 0,
-        "checked_at": "2026-09-05T12:00:00Z",
+        "checked_at": "2026-11-28T12:00:00Z",
         "commit_sha": "abcdef1234",
         "notes": "Detected 1 drifted resource change(s).",
     }

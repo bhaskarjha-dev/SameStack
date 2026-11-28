@@ -113,7 +113,7 @@ export default function ReviewerDeskPage() {
     "What liquidity stress reporting deadline applies to NBFC-ICC entities under DOR.FIN.REC.2026.14?",
   );
   const [tenantId, setTenantId] = useState("tenant_a");
-  const [asOf, setAsOf] = useState("2026-06-02");
+  const [asOf, setAsOf] = useState("2026-11-28");
   const [answerResult, setAnswerResult] = useState<AnswerResult | null>(null);
   const [runId, setRunId] = useState<string>("");
   const [runState, setRunState] = useState<string>("");

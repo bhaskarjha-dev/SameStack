@@ -1,7 +1,7 @@
 schema_version: "1.0.0"
-effective_date: "2026-05-03"
+effective_date: "2026-11-28"
 usd_to_inr: 85.00
-exchange_rate_source: "RBI reference rate benchmark (2026-05-03)"
+exchange_rate_source: "RBI reference rate benchmark (2026-11-28)"
 
 models:
   gemini-3.5-flash-lite:

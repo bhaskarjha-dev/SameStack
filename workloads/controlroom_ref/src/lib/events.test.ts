@@ -7,7 +7,7 @@ describe("Zod C4 RunEvent schema", () => {
     const req = RunEventSchema.parse({
       run_id: "run-001",
       seq: 4,
-      timestamp: "2026-06-02T10:00:00Z",
+      timestamp: "2026-11-28T10:00:00Z",
       trace_id: "trace-001",
       type: "approval.requested",
       payload: {
@@ -21,7 +21,7 @@ describe("Zod C4 RunEvent schema", () => {
           fields: { control_id: "CTL-A-01" },
         },
         risk: "medium",
-        expires_at: "2026-06-03T10:00:00Z",
+        expires_at: "2026-11-29T10:00:00Z",
       },
     });
     expect(req.type).toBe("approval.requested");
@@ -29,7 +29,7 @@ describe("Zod C4 RunEvent schema", () => {
     const dec = RunEventSchema.parse({
       run_id: "run-001",
       seq: 5,
-      timestamp: "2026-06-02T10:00:05Z",
+      timestamp: "2026-11-28T10:00:05Z",
       trace_id: "trace-001",
       type: "approval.decided",
       payload: {
@@ -51,7 +51,7 @@ describe("Zod C4 RunEvent schema", () => {
       `data: ${JSON.stringify({
         run_id: "run-001",
         seq: 7,
-        timestamp: "2026-06-02T10:01:00Z",
+        timestamp: "2026-11-28T10:01:00Z",
         trace_id: "trace-001",
         type: "run.finished",
         payload: {
@@ -81,7 +81,7 @@ describe("Zod C4 RunEvent schema", () => {
       RunEventSchema.parse({
         run_id: "run-bad",
         seq: 1,
-        timestamp: "2026-06-02T10:00:00Z",
+        timestamp: "2026-11-28T10:00:00Z",
         trace_id: "trace-bad",
         type: "approval.requested",
         payload: {
@@ -90,7 +90,7 @@ describe("Zod C4 RunEvent schema", () => {
           tool_name: "create_ticket",
           preview: { system: "s", operation: "create", title: "t", fields: {} },
           risk: "low",
-          expires_at: "2026-06-03T10:00:00Z",
+          expires_at: "2026-11-29T10:00:00Z",
         },
       }),
     ).toThrow();
@@ -102,7 +102,7 @@ describe("Zod C4 RunEvent schema", () => {
         JSON.stringify({
           run_id: "run-002",
           seq: 1,
-          timestamp: "2026-06-02T10:00:00Z",
+          timestamp: "2026-11-28T10:00:00Z",
           trace_id: "trace-002",
           type: "citation",
           payload: {
@@ -117,7 +117,7 @@ describe("Zod C4 RunEvent schema", () => {
         JSON.stringify({
           run_id: "run-002",
           seq: 2,
-          timestamp: "2026-06-02T10:00:01Z",
+          timestamp: "2026-11-28T10:00:01Z",
           trace_id: "trace-002",
           type: "usage",
           payload: {

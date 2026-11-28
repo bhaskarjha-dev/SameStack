@@ -176,7 +176,7 @@ def create_citeright_app(
         principal: Annotated[Principal, Depends(current_principal)],
     ) -> Any:
         t0 = time.perf_counter()
-        as_of_val = body.as_of or "2026-08-04"
+        as_of_val = body.as_of or "2026-11-28"
         snap = body.snapshot_tag or active_store.snapshot_tag
         parent_ctx = tel.extract_headers(request.headers)
 

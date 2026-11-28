@@ -1,9 +1,9 @@
 schema_version: "1.0.0"
 cloud: aws
-effective_date: "2026-09-05"
+effective_date: "2026-11-28"
 region: ap-south-1
 usd_to_inr: 85.00
-source: "AWS public list pricing (ap-south-1, 2026-09-05)"
+source: "AWS public list pricing (ap-south-1, 2026-11-28)"
 
 rates:
   fargate_vcpu_hour_usd: 0.04256

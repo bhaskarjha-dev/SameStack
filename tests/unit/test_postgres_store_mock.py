@@ -97,7 +97,7 @@ async def test_postgres_store_enforces_rls_and_readonly_transactions() -> None:
     await store.put_cached_answer(
         tenant_id="tenant_b",
         snapshot_tag="corpus-fixture-v2",
-        as_of="2026-10-30",
+        as_of="2026-11-28",
         question="q",
         response_json={"answer": "ok"},
     )
@@ -106,7 +106,7 @@ async def test_postgres_store_enforces_rls_and_readonly_transactions() -> None:
 
     # Run + Event emission + Approval + Action ledger execute under tenant RLS
     conn.executed.clear()
-    conn.canned_rows = [("2026-10-30T06:00:00Z",)]
+    conn.canned_rows = [("2026-11-28T06:00:00Z",)]
     run = await store.create_run(
         run_id="run-1",
         tenant_id="tenant_a",
@@ -118,7 +118,7 @@ async def test_postgres_store_enforces_rls_and_readonly_transactions() -> None:
     )
     assert run["run_id"] == "run-1"
 
-    conn.canned_rows = [(1, "2026-10-30T06:00:01Z")]
+    conn.canned_rows = [(1, "2026-11-28T06:00:01Z")]
     ev = await store.emit_event(
         tenant_id="tenant_a",
         run_id="run-1",
