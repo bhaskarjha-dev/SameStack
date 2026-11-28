@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "tofu_version": "1.13.10",
+  "terraform_version": "1.17.2",
+  "fmt_ok": true,
+  "total_stacks": 4,
+  "passed_stacks": 4,
+  "terraform_all_passed": true,
+  "all_passed": true,
+  "roots": [
+    {
+      "root": "infra/gcp/foundation",
+      "validate_ok": true,
+      "test_ok": true
+    },
+    {
+      "root": "infra/gcp/stack",
+      "validate_ok": true,
+      "test_ok": true
+    },
+    {
+      "root": "infra/aws/foundation",
+      "validate_ok": true,
+      "test_ok": true
+    },
+    {
+      "root": "infra/aws/stack",
+      "validate_ok": true,
+      "test_ok": true
+    }
+  ],
+  "terraform_roots": [
+    {
+      "root": "infra/gcp/foundation",
+      "validate_ok": true,
+      "test_ok": true
+    },
+    {
+      "root": "infra/gcp/stack",
+      "validate_ok": true,
+      "test_ok": true
+    },
+    {
+      "root": "infra/aws/foundation",
+      "validate_ok": true,
+      "test_ok": true
+    },
+    {
+      "root": "infra/aws/stack",
+      "validate_ok": true,
+      "test_ok": true
+    }
+  ],
+  "timestamp": "2026-11-28T08:54:00.579830+00:00",
+  "commit": "0ec0cfb"
+}

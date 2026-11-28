@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "cloud": "aws",
+  "root": "infra/aws/stack",
+  "tool": "tofu",
+  "status": "plan_skipped_no_creds",
+  "exit_code": 1,
+  "drifted_resources": [],
+  "add_count": 0,
+  "change_count": 0,
+  "destroy_count": 0,
+  "checked_at": "2026-11-28T08:54:05.375183+00:00",
+  "commit_sha": "0ec0cfb42d35a4e3d66ec80e2d03f0fc8aacc916",
+  "notes": "Skipped live plan: cloud credentials or required stack variables not configured."
+}

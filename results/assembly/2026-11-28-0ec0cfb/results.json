@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "cloud": "local",
+  "mode": "local_http_three_service",
+  "timestamp": "2026-11-28T08:54:27.195837+00:00",
+  "commit": "0ec0cfb",
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "id": "LC1",
+      "category": "lifecycle",
+      "passed": true,
+      "detail": "CiteRight C7 probes green"
+    },
+    {
+      "id": "LC2",
+      "category": "lifecycle",
+      "passed": true,
+      "detail": "Dutybound C7 probes green"
+    },
+    {
+      "id": "LC3",
+      "category": "lifecycle",
+      "passed": true,
+      "detail": "TTL reaper active"
+    },
+    {
+      "id": "LC4",
+      "category": "lifecycle",
+      "passed": true,
+      "detail": "GCP & AWS PG17 + serverless parity verified"
+    },
+    {
+      "id": "LC5",
+      "category": "lifecycle",
+      "passed": true,
+      "detail": "S3 use_lockfile = true without DynamoDB"
+    },
+    {
+      "id": "LC6",
+      "category": "lifecycle",
+      "passed": true,
+      "detail": "lexical(q, k) SQL seam templates present"
+    },
+    {
+      "id": "ID1",
+      "category": "identity",
+      "passed": true,
+      "detail": "IAP mode rejects missing assertion"
+    },
+    {
+      "id": "ID2",
+      "category": "identity",
+      "passed": true,
+      "detail": "IAP ES256 signature + audience verified"
+    },
+    {
+      "id": "ID3",
+      "category": "identity",
+      "passed": true,
+      "detail": "ALB mode rejects mismatched signer ARN"
+    },
+    {
+      "id": "ID4",
+      "category": "identity",
+      "passed": true,
+      "detail": "ALB ES256 signer == ALB ARN verified"
+    },
+    {
+      "id": "ID5",
+      "category": "identity",
+      "passed": true,
+      "detail": "Missing dutybound:approve returns HTTP 403"
+    },
+    {
+      "id": "ID6",
+      "category": "identity",
+      "passed": true,
+      "detail": "KMS asymmetric receipt verifies & catches tamper"
+    },
+    {
+      "id": "DN1",
+      "category": "data_network",
+      "passed": true,
+      "detail": "RDS 5432 restricted strictly to ECS SG"
+    },
+    {
+      "id": "DN2",
+      "category": "data_network",
+      "passed": true,
+      "detail": "GCP tools SA carries zero IAM bindings and zero DB/LLM secrets"
+    },
+    {
+      "id": "DN3",
+      "category": "data_network",
+      "passed": true,
+      "detail": "Guardrail blocks injection and allows benign regulatory prose"
+    },
+    {
+      "id": "DN4",
+      "category": "data_network",
+      "passed": true,
+      "detail": "Cross-tenant MCP get_passage fails closed"
+    },
+    {
+      "id": "DN5",
+      "category": "data_network",
+      "passed": true,
+      "detail": "Tenant B search leaks zero Tenant A data"
+    },
+    {
+      "id": "DN6",
+      "category": "data_network",
+      "passed": true,
+      "detail": "Exact-match cache never leaks Tenant A answer to Tenant B"
+    },
+    {
+      "id": "CM1",
+      "category": "cost_model",
+      "passed": true,
+      "detail": "Forecasts under $5 cap (gcp=$0.752, aws=$1.455)"
+    },
+    {
+      "id": "CM2",
+      "category": "cost_model",
+      "passed": true,
+      "detail": "DuckDB billing reconciliation <= 15% and 0 post-destroy"
+    },
+    {
+      "id": "CM3",
+      "category": "cost_model",
+      "passed": true,
+      "detail": "C5 drift report schema valid (status=plan_skipped_no_creds)"
+    },
+    {
+      "id": "CM4",
+      "category": "cost_model",
+      "passed": true,
+      "detail": "Every alias model has dated public list price"
+    },
+    {
+      "id": "CM5",
+      "category": "cost_model",
+      "passed": true,
+      "detail": "Per-run load_run tags/labels wired in both stacks"
+    },
+    {
+      "id": "WL1",
+      "category": "workloads",
+      "passed": true,
+      "detail": "Temporal as_of supersession resolves 2023 vs 2025 KYC cleanly"
+    },
+    {
+      "id": "WL2",
+      "category": "workloads",
+      "passed": true,
+      "detail": "CiteRight SSE stream and exact-match PG cache hit verified"
+    },
+    {
+      "id": "WL3",
+      "category": "workloads",
+      "passed": true,
+      "detail": "A2A awaiting_approval surfaces strictly as 'working'"
+    },
+    {
+      "id": "WL4",
+      "category": "workloads",
+      "passed": true,
+      "detail": "Approval executes with KMS receipt & idempotent duplicate guard"
+    },
+    {
+      "id": "WL5",
+      "category": "workloads",
+      "passed": true,
+      "detail": "C4 SSE events validate against events.schema.json & resume cleanly"
+    },
+    {
+      "id": "WL6",
+      "category": "workloads",
+      "passed": true,
+      "detail": "Run cancel ends with cancelled_by_caller"
+    },
+    {
+      "id": "WL7",
+      "category": "workloads",
+      "passed": true,
+      "detail": "ControlRoom BFF /api/healthz, /api/readyz & /api/chat round-trip passed"
+    }
+  ]
+}
