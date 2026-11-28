@@ -324,13 +324,14 @@ def create_citeright_app(
                 "trace_id": tel.current_trace_id(),
             }
         _ = parent_ctx
-        await active_store.put_cached_answer(
-            tenant_id=principal.tenant_id,
-            snapshot_tag=snap,
-            as_of=as_of_val,
-            question=body.question,
-            response_json=payload,
-        )
+        if not payload["refused"]:
+            await active_store.put_cached_answer(
+                tenant_id=principal.tenant_id,
+                snapshot_tag=snap,
+                as_of=as_of_val,
+                question=body.question,
+                response_json=payload,
+            )
 
         if not body.stream:
             return JSONResponse(payload)
